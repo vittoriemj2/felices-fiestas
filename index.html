@@ -5,29 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feliz Navidad, coders</title>
 <style>
-  body { background:#14161b; color:#e8e6df; margin:0; padding:24px 8px;
+  body { background:#000; color:#e8e6df; margin:0; padding:24px 8px;
          text-align:center; font-family:Consolas, "Courier New", monospace; }
   pre  { font:bold clamp(8px, 2.1vw, 15px)/1.15 Consolas, "Courier New", monospace;
          margin:0 auto; }
-  h1   { color:#ffd166; font-size:clamp(20px, 5vw, 32px); margin:24px 0 8px; }
-  .r { color:#ff3b6b; }  .v { color:#4ade80; }  .a { color:#ffd166; }  .b { color:#e8e6df; }
+  h1   { color:#00ff66; text-shadow:0 0 10px #00ff66; font-size:clamp(20px, 5vw, 32px); margin:24px 0 8px; }
+  .r { color:#ff3355; }  .v { color:#00ff66; }  .a { color:#00e5ff; }  .b { color:#0fae4b; }
+  .nieve { position:fixed; top:-20px; pointer-events:none; animation:caer linear infinite; }
+  @keyframes caer { to { transform:translateY(105vh); } }
   .t { color:#b9825a; }
   .luz { animation:brillo 1.2s infinite alternate; text-shadow:0 0 8px currentColor; }
   @keyframes brillo { to { opacity:.25; } }
-  @media (prefers-reduced-motion: reduce) { .luz { animation:none; } }
+  @media (prefers-reduced-motion: reduce) { .luz { animation:none; } .nieve { display:none; } }
 </style>
 </head>
 <body>
   <pre id="arbol" aria-label="Árbol de Navidad hecho de código"></pre>
-  <h1>¡Feliz Navidad, coders!</h1>
-  <p>&gt; git push origin main</p>
+  <h1>Acceso concedido: ¡Felices fiestas!</h1>
+  <p class="v">victoria@navidad:~$ firewall --status ACTIVO 🔒</p>
 
 <script>
-  const codigo = 'const regalo={};if(navidad){celebrar();}for(let luz of arbol){luz.encender();}return "felices fiestas";';
-  const colores = ["b", "b", "r", "v", "a"];
+  const codigo = 'if(!firewall.activo){bloquear(grinch);}const clave=sha256("felices fiestas");sudo nmap -sV polo.norte;ssh santa@arbol;0x1F384;';
+  const colores = ["b", "b", "v"];
   const luces = ["r", "a", "v"];
   const azar = lista => lista[Math.floor(Math.random() * lista.length)];
-  let pos = 0, color = "b", html = "";
+  let pos = 0, color = "b", html = "", nivel = 0;
 
   // Devuelve "n" caracteres de código, con colores y algunas luces
   function relleno(n, clase) {
@@ -35,8 +37,8 @@
     for (let i = 0; i < n; i++) {
       const c = codigo[pos++ % codigo.length];
       if (" ;(){}".includes(c)) color = azar(colores);
-      if (!clase && Math.random() < 0.06) {
-        salida += `<span class="luz ${azar(luces)}" style="animation-delay:-${Math.random() * 2}s">o</span>`;
+      if (!clase && (i + nivel * 3) % 14 === 0) {   // guirnaldas en diagonal
+        salida += `<span class="luz ${azar(luces)}" style="animation-delay:-${Math.random() * 2}s">●</span>`;
       } else {
         salida += `<span class="${clase || color}">${c}</span>`;
       }
@@ -44,7 +46,7 @@
     return salida;
   }
 
-  const fila = (ancho, clase) =>
+  const fila = (ancho, clase) => (nivel++, "")  +
     " ".repeat((45 - ancho) / 2) + relleno(ancho, clase) + " ".repeat((45 - ancho) / 2) + "\n";
 
   html += '<span class="luz a">' + " ".repeat(22) + "★" + " ".repeat(22) + "</span>\n";
@@ -56,6 +58,17 @@
   for (let i = 0; i < 3; i++) html += fila(7, "t");   // tronco
 
   document.getElementById("arbol").innerHTML = html;
+
+  for (let i = 0; i < 50; i++) {
+    const copo = document.createElement("span");
+    copo.className = "nieve";
+    copo.textContent = Math.random() < 0.5 ? "0" : "1";
+    copo.style.color = "#0a7a35";
+    copo.style.left = Math.random() * 98 + "vw";
+    copo.style.animationDuration = 5 + Math.random() * 7 + "s";
+    copo.style.animationDelay = -Math.random() * 12 + "s";
+    document.body.appendChild(copo);
+  }
 </script>
 </body>
 </html>
