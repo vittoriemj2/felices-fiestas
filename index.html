@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Navidad, coders</title>
+<style>
+  body { background:#14161b; color:#e8e6df; margin:0; padding:24px 8px;
+         text-align:center; font-family:Consolas, "Courier New", monospace; }
+  pre  { font:bold clamp(8px, 2.1vw, 15px)/1.15 Consolas, "Courier New", monospace;
+         margin:0 auto; }
+  h1   { color:#ffd166; font-size:clamp(20px, 5vw, 32px); margin:24px 0 8px; }
+  .r { color:#ff3b6b; }  .v { color:#4ade80; }  .a { color:#ffd166; }  .b { color:#e8e6df; }
+  .t { color:#b9825a; }
+  .luz { animation:brillo 1.2s infinite alternate; text-shadow:0 0 8px currentColor; }
+  @keyframes brillo { to { opacity:.25; } }
+  @media (prefers-reduced-motion: reduce) { .luz { animation:none; } }
+</style>
+</head>
+<body>
+  <pre id="arbol" aria-label="Árbol de Navidad hecho de código"></pre>
+  <h1>¡Feliz Navidad, coders!</h1>
+  <p>&gt; git push origin main</p>
+
+<script>
+  const codigo = 'const regalo={};if(navidad){celebrar();}for(let luz of arbol){luz.encender();}return "felices fiestas";';
+  const colores = ["b", "b", "r", "v", "a"];
+  const luces = ["r", "a", "v"];
+  const azar = lista => lista[Math.floor(Math.random() * lista.length)];
+  let pos = 0, color = "b", html = "";
+
+  // Devuelve "n" caracteres de código, con colores y algunas luces
+  function relleno(n, clase) {
+    let salida = "";
+    for (let i = 0; i < n; i++) {
+      const c = codigo[pos++ % codigo.length];
+      if (" ;(){}".includes(c)) color = azar(colores);
+      if (!clase && Math.random() < 0.06) {
+        salida += `<span class="luz ${azar(luces)}" style="animation-delay:-${Math.random() * 2}s">o</span>`;
+      } else {
+        salida += `<span class="${clase || color}">${c}</span>`;
+      }
+    }
+    return salida;
+  }
+
+  const fila = (ancho, clase) =>
+    " ".repeat((45 - ancho) / 2) + relleno(ancho, clase) + " ".repeat((45 - ancho) / 2) + "\n";
+
+  html += '<span class="luz a">' + " ".repeat(22) + "★" + " ".repeat(22) + "</span>\n";
+
+  // Tres pisos de ramas: [ancho inicial, ancho final]
+  for (const [desde, hasta] of [[3, 19], [11, 31], [21, 45]]) {
+    for (let ancho = desde; ancho <= hasta; ancho += 4) html += fila(ancho);
+  }
+  for (let i = 0; i < 3; i++) html += fila(7, "t");   // tronco
+
+  document.getElementById("arbol").innerHTML = html;
+</script>
+</body>
+</html>
